@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Forge Dashboard — FF & FH Project Tracker</title>
+    <meta name="description" content="Centralized project tracking dashboard for Forge initiatives FF and FH." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <div class="top-bar-left">
+            <div class="logo-badge">⚙️</div>
+            <div>
+                <h1 class="site-title">Forge Project Dashboard</h1>
+                <p class="site-sub">Squad.Forge.Labs &middot; Genesis &middot; SPAs &middot; Forge Labs &middot; FF
+                    &mdash; Forge.Factory &middot; FH &mdash; Fort.Hosur</p>
+            </div>
+        </div>
+        <div class="top-bar-right">
+            <span class="last-updated" id="last-updated-time">Last updated: —</span>
+            <button class="btn-add" id="btn-add-project">+ Add Project</button>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- METRICS -->
+        <section class="metrics-grid">
+            <div class="metric-card metric-total">
+                <div class="metric-icon">📋</div>
+                <div class="metric-body"><span class="metric-label">Total</span><span class="metric-value"
+                        id="count-total">0</span></div>
+            </div>
+            <div class="metric-card metric-live">
+                <div class="metric-icon">🟢</div>
+                <div class="metric-body"><span class="metric-label">Live</span><span class="metric-value"
+                        id="count-live">0</span></div>
+            </div>
+            <div class="metric-card metric-stuck">
+                <div class="metric-icon">🔴</div>
+                <div class="metric-body"><span class="metric-label">Stuck</span><span class="metric-value"
+                        id="count-stuck">0</span></div>
+            </div>
+            <div class="metric-card metric-yts">
+                <div class="metric-icon">⚪</div>
+                <div class="metric-body"><span class="metric-label">Yet to Start</span><span class="metric-value"
+                        id="count-yts">0</span></div>
+            </div>
+            <div class="metric-card metric-completed">
+                <div class="metric-icon">✅</div>
+                <div class="metric-body"><span class="metric-label">Completed</span><span class="metric-value"
+                        id="count-completed">0</span></div>
+            </div>
+            <div class="metric-card metric-progress">
+                <div class="metric-icon">📈</div>
+                <div class="metric-body"><span class="metric-label">Avg. Progress</span><span class="metric-value"
+                        id="count-avg">0%</span></div>
+            </div>
+        </section>
+
+        <!-- VISUALS ROW -->
+        <section class="visuals-row">
+
+            <div class="card chart-card">
+                <h2 class="card-title">Status Distribution</h2>
+                <div class="donut-wrapper">
+                    <svg id="donut-svg" viewBox="0 0 200 200" width="180" height="180">
+                        <circle cx="100" cy="100" r="70" fill="none" stroke="#1e1010" stroke-width="28" />
+                        <circle id="d-completed" cx="100" cy="100" r="70" fill="none" stroke-width="28" />
+                        <circle id="d-live" cx="100" cy="100" r="70" fill="none" stroke-width="28" />
+                        <circle id="d-yts" cx="100" cy="100" r="70" fill="none" stroke-width="28" />
+                        <circle id="d-stuck" cx="100" cy="100" r="70" fill="none" stroke-width="28" />
+                    </svg>
+                    <div class="donut-center-text">
+                        <span class="donut-pct" id="donut-pct">0%</span>
+                        <span class="donut-lbl">Avg Progress</span>
+                    </div>
+                </div>
+                <div class="legend">
+                    <span class="legend-dot live-dot"></span><span>Live <span class="legend-pct"
+                            id="pct-live"></span></span>
+                    <span class="legend-dot stuck-dot"></span><span>Stuck <span class="legend-pct"
+                            id="pct-stuck"></span></span>
+                    <span class="legend-dot yts-dot"></span><span>Yet to Start <span class="legend-pct"
+                            id="pct-yts"></span></span>
+                    <span class="legend-dot completed-dot"></span><span>Completed <span class="legend-pct"
+                            id="pct-completed"></span></span>
+                </div>
+            </div>
+
+            <div class="card progress-card">
+                <h2 class="card-title">Project Progress Overview</h2>
+                <div class="progress-bars-list" id="progress-bars-list"></div>
+            </div>
+
+            <div class="card initiative-card">
+                <h2 class="card-title">Category Breakdown</h2>
+                <div class="cat-grid">
+                    <div class="cat-block cat-genesis">
+                        <span class="cat-count" id="count-genesis">0</span>
+                        <span class="cat-label">Genesis</span>
+                    </div>
+                    <div class="cat-block cat-spas">
+                        <span class="cat-count" id="count-spas">0</span>
+                        <span class="cat-label">SPAs</span>
+                    </div>
+                    <div class="cat-block cat-forgelabs">
+                        <span class="cat-count" id="count-forgelabs">0</span>
+                        <span class="cat-label">Forge Labs</span>
+                    </div>
+                    <div class="cat-block cat-protosem">
+                        <span class="cat-count" id="count-protosem">0</span>
+                        <span class="cat-label">Protosem</span>
+                    </div>
+                </div>
+                <div class="health-row">
+                    <div class="health-item">
+                        <span class="health-key">FF Projects</span>
+                        <span class="health-val" id="count-ff">—</span>
+                    </div>
+                    <div class="health-item">
+                        <span class="health-key">FH Projects</span>
+                        <span class="health-val fh-text" id="count-fh">—</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- FILTERS -->
+        <div class="table-controls">
+            <input type="text" id="search-input" class="search-input" placeholder="🔍  Search by name, owner, notes…" />
+            <div class="filter-group">
+                <select id="filter-category" class="filter-select">
+                    <option value="">All Categories</option>
+                    <option value="Genesis">Genesis</option>
+                    <option value="SPAs">SPAs</option>
+                    <option value="Forge Labs">Forge Labs</option>
+                    <option value="Protosem">Protosem</option>
+                </select>
+                <select id="filter-initiative" class="filter-select">
+                    <option value="">All Initiatives</option>
+                    <option value="FF">FF — Forge.Factory</option>
+                    <option value="FH">FH — Fort.Hosur</option>
+                </select>
+                <select id="filter-status" class="filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Live">Live</option>
+                    <option value="Stuck">Stuck</option>
+                    <option value="Yet to Start">Yet to Start</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button class="btn-reset" id="btn-reset-filters">Reset</button>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <section class="card table-card">
+            <h2 class="card-title">Master Project Table</h2>
+            <div class="table-wrapper">
+                <table id="project-table" class="project-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-col="name">Project Name <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-col="category">Category <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-col="initiative">Initiative <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-col="owner">Owner <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-col="targetDate">Target Date <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-col="status">Status <span class="sort-icon">↕</span></th>
+                            <th>Milestone</th>
+                            <th class="sortable" data-col="progress">Progress % <span class="sort-icon">↕</span></th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+                <p class="empty-msg" id="table-empty-msg" style="display:none;">No projects match your filters.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ADD/EDIT MODAL -->
+    <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" style="display:none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Project</h2>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <form id="project-form" class="project-form" novalidate>
+                <input type="hidden" id="form-id" />
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-name">Project Name *</label>
+                        <input type="text" id="form-name" placeholder="e.g. IndusIQ Technologies" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="form-category">Category *</label>
+                        <select id="form-category" required>
+                            <option value="">Select…</option>
+                            <option value="Genesis">Genesis</option>
+                            <option value="SPAs">SPAs</option>
+                            <option value="Forge Labs">Forge Labs</option>
+                            <option value="Protosem">Protosem (SIP)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-initiative">Initiative *</label>
+                        <select id="form-initiative" required>
+                            <option value="">Select…</option>
+                            <option value="FF">FF — Forge.Factory</option>
+                            <option value="FH">FH — Fort.Hosur</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-owner">Owner *</label>
+                        <input type="text" id="form-owner" placeholder="e.g. Guna D" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-status">Status *</label>
+                        <select id="form-status" required>
+                            <option value="">Select…</option>
+                            <option value="Yet to Start">Yet to Start</option>
+                            <option value="Live">Live</option>
+                            <option value="Stuck">Stuck</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="form-milestone">Milestone</label>
+                        <select id="form-milestone">
+                            <option value="">—</option>
+                            <option value="M1">M1</option>
+                            <option value="M2">M2</option>
+                            <option value="M3">M3</option>
+                            <option value="M4">M4</option>
+                            <option value="M5">M5</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-start">Start Date (EDC)</label>
+                        <input type="date" id="form-start" />
+                    </div>
+                    <div class="form-group">
+                        <label for="form-target">Target Date (RDC)</label>
+                        <input type="date" id="form-target" />
+                    </div>
+                </div>
+                <div class="form-group form-group-full">
+                    <label for="form-progress">Progress % — <span id="progress-display">0</span>%</label>
+                    <input type="range" id="form-progress" min="0" max="100" step="5" value="0" />
+                </div>
+                <div class="form-group form-group-full">
+                    <label for="form-notes">Outcomes / Deliverables / Blocker</label>
+                    <textarea id="form-notes" rows="3"
+                        placeholder="Add deliverables, blockers, or tracker links…"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" id="modal-cancel">Cancel</button>
+                    <button type="submit" class="btn-save" id="form-submit">Save Project</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div class="modal-overlay" id="delete-overlay" role="dialog" aria-modal="true" style="display:none;">
+        <div class="modal modal-sm">
+            <div class="modal-header">
+                <h2>Delete Project?</h2>
+                <button class="modal-close" id="delete-close">✕</button>
+            </div>
+            <p style="color:var(--text-muted);margin:0.5rem 0 1.5rem;">This action cannot be undone.</p>
+            <div class="form-actions">
+                <button class="btn-cancel" id="delete-cancel">Cancel</button>
+                <button class="btn-delete-confirm" id="delete-confirm">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
